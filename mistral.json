@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "kind": "app",
-  "name": "concerts-scaffold",
+  "name": "concerts-nantes",
   "modules": [
     {
       "type": "app",
