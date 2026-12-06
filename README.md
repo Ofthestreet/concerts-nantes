@@ -1,10 +1,32 @@
 # Concerts Nantes
 
-Workflow Mistral qui prévient chaque semaine des concerts à suivre dans les bars de Nantes,
-avec un faible pour le folk, le trad, la chanson française et l'a cappella de comptoir
- façon *Le Gang des P'tits Trous*.
+Veille hebdomadaire des concerts à suivre dans les bars de Nantes, avec un faible pour le
+folk, le trad, la chanson française et l'a cappella de comptoir façon *Le Gang des P'tits
+Trous*.
 
-## Ce que fait le workflow `alerte_concerts_nantes`
+## 🆓 Mode actif : GitHub Actions (gratuit)
+
+L'action `.github/workflows/alerte-concerts.yml` tourne **chaque lundi à 09:00 heure de
+Paris** (08:00 UTC ; 10:00 en été, les crons GitHub ne gèrent pas l'heure d'été) :
+
+1. lecture des agendas publics (WIK Nantes, rubrique bars + concerts),
+2. filtrage sur les 7 prochains jours, mise en avant des univers folk/trad/chanson,
+3. publication en **ticket GitHub** — l'e-mail de notification arrive automatiquement
+   au propriétaire du dépôt qui le surveille.
+
+Lancer un test manuel : onglet *Actions* du dépôt → *Alerte concerts Nantes* → *Run
+workflow*, ou `gh workflow run alerte-concerts.yml`.
+
+Le script autonome : `python tools/alerte_concerts.py --print` (aperçu) ou `--issue`
+(publication du ticket, requiert `GH_TOKEN`). Aucune clé d'API nécessaire.
+
+## 🧪 Mode Mistral Workflows (en réserve, nécessite pay-as-you-go)
+
+Le workflow `alerte_concerts_nantes` ci-dessous reste dans le dépôt pour le jour où la
+formule Mistral passe en pay-as-you-go (les déploiements managés exigent une facturation
+à l'usage, voir [les quotas](https://docs.mistral.ai/studio/deployments/managed/workflows/quotas)).
+
+### Ce que fait le workflow `alerte_concerts_nantes`
 
 1. Calcule la fenêtre couverte : du jour de l'exécution sur 7 jours (heure de Paris).
 2. Un agent durable avec recherche web (`WebSearchTool`) cherche les concerts de la période
