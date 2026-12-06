@@ -1,0 +1,26 @@
+name: Alerte concerts Nantes
+
+on:
+  schedule:
+    # Lundi 08:00 UTC = 09:00 heure de Paris en hiver (10:00 en été).
+    - cron: "0 8 * * 1"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  veille:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Veille des concerts de la semaine
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/alerte_concerts.py --issue
